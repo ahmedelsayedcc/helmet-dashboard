@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 p-6">
+    <h1 class="text-3xl font-bold mb-6">Current Missions</h1>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <a
+        href="/mission/1"
+        class="bg-white p-4 rounded-lg shadow hover:bg-blue-100"
+      >
+        <h2 class="text-xl font-semibold">Mission Alpha</h2>
+        <p>Area: Sector 7G</p>
+      </a>
+      <a
+        href="/mission/2"
+        class="bg-white p-4 rounded-lg shadow hover:bg-blue-100"
+      >
+        <h2 class="text-xl font-semibold">Mission Bravo</h2>
+        <p>Area: Zone Delta</p>
+      </a>
+  <!-- ...existing code... -->
+<div class="flex justify-end mt-6">
+  <button
+    id="openModalBtn"
+    class="inline-block bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
+    type="button"
+  >
+    ➕ Add Mission
+  </button>
+</div>
+
+<!-- Modal -->
+<div
+  id="addMissionModal"
+  class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50 hidden"
+>
+  <div class="bg-white rounded-lg shadow-lg p-8 w-full max-w-md">
+    <h2 class="text-xl font-bold mb-4">Add Mission</h2>
+    <form>
+      <label class="block mb-2 font-semibold">Mission Name</label>
+      <input
+        type="text"
+        class="w-full border rounded px-3 py-2 mb-4"
+        placeholder="Enter mission name"
+        required
+      />
+
+      <label class="block mb-2 font-semibold">Select 3 Soldiers</label>
+      <select class="w-full border rounded px-3 py-2 mb-4" multiple size="5" required>
+        <option>Soldier A</option>
+        <option>Soldier B</option>
+        <option>Soldier C</option>
+        <option>Soldier D</option>
+        <option>Soldier E</option>
+      </select>
+
+      <div class="flex justify-end space-x-2">
+        <button
+          type="button"
+          id="closeModalBtn"
+          class="px-4 py-2 rounded bg-gray-300 hover:bg-gray-400"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="px-4 py-2 rounded bg-green-600 text-white hover:bg-green-700"
+        >
+          Save
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Show modal
+  document.getElementById('openModalBtn').onclick = function () {
+    document.getElementById('addMissionModal').classList.remove('hidden');
+  };
+  // Hide modal
+  document.getElementById('closeModalBtn').onclick = function () {
+    document.getElementById('addMissionModal').classList.add('hidden');
+  };
+  // Optional: Hide modal on form submit
+  document.querySelector('#addMissionModal form').onsubmit = function (e) {
+    e.preventDefault();
+    document.getElementById('addMissionModal').classList.add('hidden');
+    // Add your form submission logic here
+  };
+</script>
+<!-- ...existing code... -->
+  </body>
+  <script>
+  // Show modal
+  document.getElementById('openModalBtn').onclick = function () {
+    document.getElementById('addMissionModal').classList.remove('hidden');
+  };
+  // Hide modal
+  document.getElementById('closeModalBtn').onclick = function () {
+    document.getElementById('addMissionModal').classList.add('hidden');
+  };
+  // Add mission to the grid on form submit
+  document.querySelector('#addMissionModal form').onsubmit = function (e) {
+    e.preventDefault();
+    // Get mission name
+    const missionName = this.querySelector('input[type="text"]').value;
+    // Get selected soldiers
+    const soldiers = Array.from(this.querySelector('select').selectedOptions).map(opt => opt.value);
+    if (soldiers.length !== 3) {
+      alert('Please select exactly 3 soldiers.');
+      return;
+    }
+    // Create new mission card
+    const card = document.createElement('a');
+    card.href = "#";
+    card.className = "bg-white p-4 rounded-lg shadow hover:bg-blue-100";
+    card.innerHTML = `
+      <h2 class="text-xl font-semibold">${missionName}</h2>
+      <p>Soldiers: ${soldiers.join(', ')}</p>
+    `;
+    // Add to grid
+    document.querySelector('.grid').appendChild(card);
+    // Hide modal
+    document.getElementById('addMissionModal').classList.add('hidden');
+    // Reset form
+    this.reset();
+  };
+</script>
+</html>
